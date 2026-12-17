@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FDE-XXX · Acta de Compromiso de Prácticas · ITM</title>
+<title>Prácticas ITM | Temporalmente fuera de servicio</title>
 <style>
   :root {
     --azul:    #102D69;
@@ -255,6 +255,29 @@
     font-weight: bold;
   }
 
+  body > :not(.maintenance-screen) { display: none !important; }
+  body { margin: 0; background: #f3f5f8; }
+  .maintenance-screen {
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: grid;
+    place-content: center;
+    padding: 32px 24px;
+    color: #18243a;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f3f5f8 0%, #e8edf5 100%);
+    border-top: 8px solid #102069;
+  }
+  .maintenance-screen .notice { width: min(100%, 620px); margin: 0 auto; }
+  .maintenance-screen .eyebrow { margin: 0 0 18px; color: #a45e00; font-size: 13px; font-weight: bold; text-transform: uppercase; }
+  .maintenance-screen h1 { margin: 0 0 18px; color: #102069; font-size: 40px; line-height: 1.12; }
+  .maintenance-screen p { margin: 0; font-size: 17px; line-height: 1.7; }
+
+  @media (max-width: 600px) {
+    .maintenance-screen h1 { font-size: 32px; }
+  }
+
   .sello-validacion {
     height: 65px;
     display: flex;
@@ -307,6 +330,14 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
+
+<main class="maintenance-screen" role="status" aria-live="polite">
+  <div class="notice">
+    <p class="eyebrow">Oficina de Prácticas Profesionales</p>
+    <h1>Temporalmente fuera de servicio</h1>
+    <p>Retomaremos la recepción de hojas de vida en enero. Gracias por elegir la modalidad de prácticas.</p>
+  </div>
+</main>
 
 <div class="btn-actions">
   <button class="btn btn-submit" onclick="enviarCompromiso()">Enviar Compromiso Formalizado</button>
@@ -609,6 +640,9 @@ if (ccDesdeDashboard) {
   }
 
   async function enviarCompromiso() {
+  alert('Temporalmente fuera de servicio. Retomaremos la recepción en enero.');
+  return;
+
   const form = document.getElementById('compromisoForm');
   if (!form.checkValidity()) {
     alert('Por favor complete todos los datos del formulario antes de enviar.');

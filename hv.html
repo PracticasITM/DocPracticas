@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Formato Hoja de Vida Estudiantil · ITM</title>
+<title>Prácticas ITM | Temporalmente fuera de servicio</title>
 <style>
   :root {
     --azul:    #102D69;
@@ -140,6 +140,29 @@
 
   .file-feedback { font-size: 7.5pt; color: var(--rojo); margin-top: 3px; display: none; }
 
+  body > :not(.maintenance-screen) { display: none !important; }
+  body { margin: 0; background: #f3f5f8; }
+  .maintenance-screen {
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: grid;
+    place-content: center;
+    padding: 32px 24px;
+    color: #18243a;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f3f5f8 0%, #e8edf5 100%);
+    border-top: 8px solid #102069;
+  }
+  .maintenance-screen .notice { width: min(100%, 620px); margin: 0 auto; }
+  .maintenance-screen .eyebrow { margin: 0 0 18px; color: #a45e00; font-size: 13px; font-weight: bold; text-transform: uppercase; }
+  .maintenance-screen h1 { margin: 0 0 18px; color: #102069; font-size: 40px; line-height: 1.12; }
+  .maintenance-screen p { margin: 0; font-size: 17px; line-height: 1.7; }
+
+  @media (max-width: 600px) {
+    .maintenance-screen h1 { font-size: 32px; }
+  }
+
   @media print {
     body { background: none; }
     .btn-actions, input[type="file"], .foto-placeholder input, .foto-actions, .btn-small-del { display: none !important; }
@@ -151,6 +174,14 @@
 </style>
 </head>
 <body>
+
+<main class="maintenance-screen" role="status" aria-live="polite">
+  <div class="notice">
+    <p class="eyebrow">Oficina de Prácticas Profesionales</p>
+    <h1>Temporalmente fuera de servicio</h1>
+    <p>Retomaremos la recepción de hojas de vida en enero. Gracias por elegir la modalidad de prácticas.</p>
+  </div>
+</main>
 
 <div class="btn-actions">
   <button class="btn btn-submit" onclick="enviarFormulario()">Enviar a Revisión de Gestión Humana</button>
@@ -708,6 +739,9 @@
   });
 
   async function enviarFormulario() {
+    alert('Temporalmente fuera de servicio. Retomaremos la recepción de hojas de vida en enero.');
+    return;
+
     const form = document.getElementById('hvForm');
     if (!form.checkValidity()) {
       alert('Por favor complete todos los campos obligatorios del formulario.');
